@@ -1,0 +1,6 @@
+Image,Raw_Bits,RLE_Bits,Time_Raw_sec,Time_RLE_sec,Time_Reduction_Pct,Clean_RLE_PSNR_dB
+sample1_checker.bmp,24608,3136,6.14603,0.790204,87.1429,99.99
+sample2_gradient.bmp,24608,1600,6.14603,0.407075,93.3766,19.0101
+sample3_crosshair.bmp,24608,1816,6.14603,0.460952,92.5,99.99
+sample4_colorbars.bmp,24608,448,6.14603,0.119728,98.0519,99.99
+sample5_quadrants.bmp,24608,832,6.14603,0.21551,96.4935,99.99
