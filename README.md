@@ -23,9 +23,9 @@
 ## 2. 개발 환경
 
 * **OS:** Windows 10 / 11 (64-bit)
-* **언어 및 컴파일러:** C++17 (Visual Studio 2022)
-* **외부 C++ 라이브러리:** 없음 (C++17 표준 라이브러리만 사용)
-* **결과 시각화 (선택):** Python 3.x (`pandas`, `matplotlib`)
+* **언어 및 컴파일러:** C++17 (Visual Studio 2022 MSVC / g++ 9 이상)
+* **외부 C++ 라이브러리:** 없음 (C++17 표준 라이브러리 `<cmath>`, `<fstream>`, `<random>`, `<vector>`, `<filesystem>`만 사용)
+* **결과 시각화 (선택):** Python 3.13 (`pandas 3.0.3`, `matplotlib 3.10.5`)
 
 ---
 
@@ -47,15 +47,31 @@ TP_2024104927_남희우/
 ├── slides/
 │   └── 발표자료.pdf                  # 발표 슬라이드
 └── video/
-    ├── 발표영상.mp4                  # 5분 발표 및 실제 실행 데모 영상
-    └── script.txt                    # 발표 대본 
+    ├── 발표영상.mp4                  # 5분 발표 및 실제 실행 데모 영상 (720p)
+    └── script.txt                    # 발표 대본
 ```
+
+---
 
 ## 4. 빌드 및 실행 방법
 
 프로젝트 최상위 폴더(`TP_2024104927_남희우/`)를 작업 디렉터리로 두고 실행하면 `data/`에 32×32 테스트 BMP 5종이 자동 생성되고, 모든 실험 결과(WAV, CSV, 복원 BMP)가 `results/` 폴더에 저장됩니다.
 
-### 방법 : Visual Studio 2022
+### 방법 1: 명령줄 빌드 및 실행 (MSVC / g++)
+
+**Windows (Visual Studio 2022 Developer Command Prompt / x64 Native Tools Command Prompt):**
+```cmd
+cl /std:c++17 /EHsc /O2 src\main.cpp /Fe:sstv_modem.exe
+sstv_modem.exe
+```
+
+**g++ (MinGW / Linux / macOS):**
+```bash
+g++ -std=c++17 -O2 src/main.cpp -o sstv_modem
+./sstv_modem
+```
+
+### 방법 2: Visual Studio 2022 IDE
 1. Visual Studio 2022에서 빈 C++ 콘솔 프로젝트를 생성하고 `src/` 폴더의 모든 `.h`, `.cpp` 파일을 추가합니다.
 2. 프로젝트 속성 → **C/C++ → 언어 → C++ 언어 표준**을 `ISO C++17 표준 (/std:c++17)`으로 설정합니다.
 3. 작업 디렉터리를 프로젝트 최상위 폴더(`data/`, `results/`가 위치한 경로)로 맞춘 뒤 **`Ctrl + F5`**(디버그하지 않고 시작)로 빌드 및 실행합니다.
@@ -82,7 +98,7 @@ TP_2024104927_남희우/
 * **Eb/N0 = 6~8 dB 구간:** 단순 RLE는 비트 오류 전파(줄 밀림)로 **`11.06 ~ 16.84 dB`**까지 화질이 급락했으나, **3중 반복 부호 결합 시 `99.99 dB` 무오류 복원** 달성 (`8 dB` 비압축 Raw: `37.81 dB`)
 
 ### 4) 실험 3 — 심볼당 샘플 수(N) 트레이드오프 및 실패 사례 분석 (`results/exp3_symbol_tradeoff.csv`)
-* **심볼 길이(N) 비교 (6 dB 고정):** `N=11`(1.18s, 8018 bps)은 적분 샘플 부족으로 잡음에 취약하고, `N=44·88`(4.71~9.42s)은 지연이 과도하여 **`N=22`(2.35s, 4009 bps)**가 속도-화질 최적 균형점임을 확인
+* **심볼 길이(N) 비교 (6 dB 고정):** AWGN 환경에서 3중 반복 부호 적용 시 전 구간(`N=11~88`)이 `99.99 dB`로 복원되지만, `N=11`(1.18s, 8018 bps)은 2kHz 반송파 1주기(22.05샘플) 미만이라 직교성 확보 및 실제 채널의 타이밍 지터에 불리하고, `N=44·88`(4.71~9.42s)은 전송 지연이 과도하여 **`N=22`(2.35s, 4009 bps)**가 속도–안정성 최적 균형점임을 확인
 * **실패 사례 1 (RLE 1비트 오류):** 압축 패킷 1비트 반전 시 뒤쪽 픽셀 길이가 어긋나 행 전체가 밀리며 **PSNR `9.48 dB`**로 붕괴 (`results/failure_rle_error_propagation.bmp`)
 * **실패 사례 2 (동기 오차 +3 samples):** 프리앰블 시작 위치가 3샘플 어긋나면 반송파 위상 회전으로 **PSNR `7.12 dB`**로 복원 불가 (`results/failure_sync_offset_3samples.bmp`)
 
@@ -101,7 +117,7 @@ TP_2024104927_남희우/
 
 ## 7. 참고 출처
 
-* 경희대학교 소프트웨어랩 강의자료 1~2강(WAV, BMP), 3강(적분), 5강(랜덤), 6강(QPSK) 
+* 경희대학교 소프트웨어랩 강의자료 1~2강(WAV, BMP), 3강(적분), 5강(랜덤), 6강(QPSK)
 * J. G. Proakis, *Digital Communications* — QPSK 오류 확률 이론
 * Microsoft Learn, *Bitmap Storage (BMP File Format Specification)*
 * Standard PCM WAVE Audio File Format Specification (44-byte RIFF/WAVE Header)

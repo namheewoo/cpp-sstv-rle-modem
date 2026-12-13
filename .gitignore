@@ -5,4 +5,5 @@
 x64/
 Debug/
 Release/
-sstv_modemvideo/*.mp4
+sstv_modem
+video/*.mp4
