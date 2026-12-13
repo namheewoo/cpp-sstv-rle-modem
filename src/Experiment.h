@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "QpskModem.h"
 #include "ImageCodec.h"
 #include "WavHandler.h"
@@ -37,7 +37,7 @@ public:
         return static_cast<double>(errors) / static_cast<double>(len);
     }
 
-    // ½ÇÇè 1: Å×½ºÆ® BMP 5Á¾¿¡ ´ëÇÑ ºñ¾ĞÃà vs 6ºñÆ® ¾çÀÚÈ­+RLE ¾ĞÃà Àü¼Û ½Ã°£ ´ÜÃà·ü ºñ±³
+    // ì‹¤í—˜ 1: í…ŒìŠ¤íŠ¸ BMP 5ì¢…ì— ëŒ€í•œ ë¹„ì••ì¶• vs 6ë¹„íŠ¸ ì–‘ìí™”+RLE ì••ì¶• ì „ì†¡ ì‹œê°„ ë‹¨ì¶•ë¥  ë¹„êµ
     static void runCompressionBenchmark(const std::string& dataDir, const std::string& resultDir) {
         std::string names[5] = { "sample1_checker.bmp", "sample2_gradient.bmp",
                                 "sample3_crosshair.bmp", "sample4_colorbars.bmp", "sample5_quadrants.bmp" };
@@ -46,8 +46,8 @@ public:
         std::ofstream csv(resultDir + "/exp1_compression_efficiency.csv");
         csv << "Image,Raw_Bits,RLE_Bits,Time_Raw_sec,Time_RLE_sec,Time_Reduction_Pct,Clean_RLE_PSNR_dB\n";
 
-        std::cout << "\n[½ÇÇè 1] ÀÌ¹ÌÁö Æ¯¼ºº° ºñ¾ĞÃà vs 6ºñÆ® ¾çÀÚÈ­+RLE Àü¼Û ½Ã°£ ´ÜÃà·ü ¹× ¹«ÀâÀ½ È­Áú\n";
-        std::cout << "ÀÌ¹ÌÁö¸í              | ºñ¾ĞÃà½Ã°£ | RLE½Ã°£  | ½Ã°£´ÜÃà·ü | ¹«ÀâÀ½ RLE PSNR\n";
+        std::cout << "\n[ì‹¤í—˜ 1] ì´ë¯¸ì§€ íŠ¹ì„±ë³„ ë¹„ì••ì¶• vs 6ë¹„íŠ¸ ì–‘ìí™”+RLE ì „ì†¡ ì‹œê°„ ë‹¨ì¶•ë¥  ë° ë¬´ì¡ìŒ í™”ì§ˆ\n";
+        std::cout << "ì´ë¯¸ì§€ëª…              | ë¹„ì••ì¶•ì‹œê°„ | RLEì‹œê°„  | ì‹œê°„ë‹¨ì¶•ë¥  | ë¬´ì¡ìŒ RLE PSNR\n";
         std::cout << "--------------------------------------------------------------------------\n";
 
         for (const auto& name : names) {
@@ -60,7 +60,7 @@ public:
             auto txRaw = modem.modulate(rawBits);
             auto txRle = modem.modulate(rleBits);
 
-            // ¹«ÀâÀ½ º¹¿ø È­Áú È®ÀÎ
+            // ë¬´ì¡ìŒ ë³µì› í™”ì§ˆ í™•ì¸
             size_t startIdx = modem.detectSyncStart(txRle);
             auto rxRleBits = modem.demodulate(txRle, startIdx, rleBits.size());
             RgbImage reconRle = ImageCodec::decodeQuantizedRle(rxRleBits);
@@ -81,7 +81,7 @@ public:
         }
     }
 
-    // ½ÇÇè 2 (D1 °ËÁõ): Eb/N0(0~12dB) º¯È­¿¡ µû¸¥ [ºñ¾ĞÃà vs ´Ü¼ø RLE vs ¹İº¹ºÎÈ£ RLE] BER ¹× PSNR ºñ±³
+    // ì‹¤í—˜ 2 (D1 ê²€ì¦): Eb/N0(0~12dB) ë³€í™”ì— ë”°ë¥¸ [ë¹„ì••ì¶• vs ë‹¨ìˆœ RLE vs ë°˜ë³µë¶€í˜¸ RLE] BER ë° PSNR ë¹„êµ
     static void runNoiseRobustnessComparison(const RgbImage& origImg, const std::string& resultDir) {
         QpskModem modem(44100, 2000.0, 22, 0.5);
 
@@ -93,14 +93,14 @@ public:
         auto txRle = modem.modulate(rleBits);
         auto txRepRle = modem.modulate(repRleBits);
 
-        // µ¥¸ğ Ã»Ãë¿ë WAV ÀúÀå
+        // ë°ëª¨ ì²­ì·¨ìš© WAV ì €ì¥
         WavHandler::writeWav(resultDir + "/demo_tx_raw.wav", txRaw);
         WavHandler::writeWav(resultDir + "/demo_tx_rle.wav", txRle);
 
         std::ofstream csv(resultDir + "/exp2_snr_ber_psnr.csv");
         csv << "EbN0_dB,Theory_BER,Raw_BER,Raw_PSNR_dB,RLE_PSNR_dB,RepRLE_PSNR_dB\n";
 
-        std::cout << "\n[½ÇÇè 2] Eb/N0(0~12dB)º° ÀÌ·Ğ BER ´ëÁ¶ ¹× 3°¡Áö Àü¼Û ÇÁ·ÎÅäÄİ È­Áú(PSNR) ºñ±³\n";
+        std::cout << "\n[ì‹¤í—˜ 2] Eb/N0(0~12dB)ë³„ ì´ë¡  BER ëŒ€ì¡° ë° 3ê°€ì§€ ì „ì†¡ í”„ë¡œí† ì½œ í™”ì§ˆ(PSNR) ë¹„êµ\n";
         std::cout << "Eb/N0 | Theory BER | Raw BER    | Raw PSNR | Simple RLE PSNR | RepCode RLE PSNR\n";
         std::cout << "---------------------------------------------------------------------------------\n";
 
@@ -108,20 +108,20 @@ public:
             double ebNoDb = static_cast<double>(db);
             double theoryBer = theoreticalQpskBer(ebNoDb);
 
-            // 1) ºñ¾ĞÃà QPSK (Baseline)
+            // 1) ë¹„ì••ì¶• QPSK (Baseline)
             auto rxRawWave = addAwgnNoise(txRaw, ebNoDb, modem.getBitEnergy(), 100 + db);
             auto rxRawBits = modem.demodulate(rxRawWave, modem.detectSyncStart(rxRawWave), rawBits.size());
             double rawBer = calculateBer(rawBits, rxRawBits);
             RgbImage imgRaw = ImageCodec::decodeRaw(rxRawBits);
             double psnrRaw = BmpHandler::calculatePsnr(origImg, imgRaw);
 
-            // 2) ´Ü¼ø RLE ¾ĞÃà QPSK (¿¡·¯ ÀüÆÄ Ãë¾à ´ëÁ¶±º)
+            // 2) ë‹¨ìˆœ RLE ì••ì¶• QPSK (ì—ëŸ¬ ì „íŒŒ ì·¨ì•½ ëŒ€ì¡°êµ°)
             auto rxRleWave = addAwgnNoise(txRle, ebNoDb, modem.getBitEnergy(), 200 + db);
             auto rxRleBits = modem.demodulate(rxRleWave, modem.detectSyncStart(rxRleWave), rleBits.size());
             RgbImage imgRle = ImageCodec::decodeQuantizedRle(rxRleBits);
             double psnrRle = BmpHandler::calculatePsnr(origImg, imgRle);
 
-            // 3) 3Áß ¹İº¹ ºÎÈ£ Àû¿ë RLE QPSK (Á¦¾È ÇÁ·ÎÅäÄİ)
+            // 3) 3ì¤‘ ë°˜ë³µ ë¶€í˜¸ ì ìš© RLE QPSK (ì œì•ˆ í”„ë¡œí† ì½œ)
             auto rxRepWave = addAwgnNoise(txRepRle, ebNoDb, modem.getBitEnergy(), 300 + db);
             auto rxRepCodedBits = modem.demodulate(rxRepWave, modem.detectSyncStart(rxRepWave), repRleBits.size());
             auto rxRepDecodedBits = ImageCodec::applyRepetitionDecode(rxRepCodedBits);
@@ -146,12 +146,12 @@ public:
         }
     }
 
-    // ½ÇÇè 3 (D2 °íÂû): ÆÄ¶ó¹ÌÅÍ(N) º¯È­ ¹× RLE ¿¡·¯ ÀüÆÄ¡¤µ¿±â ¿ÀÂ÷ ½ÇÆĞ »ç·Ê ÀçÇö
+    // ì‹¤í—˜ 3 (D2 ê³ ì°°): íŒŒë¼ë¯¸í„°(N) ë³€í™” ë° RLE ì—ëŸ¬ ì „íŒŒÂ·ë™ê¸° ì˜¤ì°¨ ì‹¤íŒ¨ ì‚¬ë¡€ ì¬í˜„
     static void runFailureAndParameterAnalysis(const RgbImage& origImg, const std::string& resultDir) {
         std::ofstream csv(resultDir + "/exp3_symbol_tradeoff.csv");
         csv << "SamplesPerSymbol_N,BaudRate_bps,RLE_AudioDuration_sec,BER_at_6dB,RepRLE_PSNR_at_6dB\n";
 
-        std::cout << "\n[½ÇÇè 3] ½Éº¼´ç »ùÇÃ ¼ö(N) ÆÄ¶ó¹ÌÅÍ º¯È­ ºĞ¼® (Eb/N0=6dB °íÁ¤)\n";
+        std::cout << "\n[ì‹¤í—˜ 3] ì‹¬ë³¼ë‹¹ ìƒ˜í”Œ ìˆ˜(N) íŒŒë¼ë¯¸í„° ë³€í™” ë¶„ì„ (Eb/N0=6dB ê³ ì •)\n";
         auto rleBits = ImageCodec::encodeQuantizedRle(origImg);
         auto repRleBits = ImageCodec::applyRepetitionEncode(rleBits);
 
@@ -168,18 +168,18 @@ public:
             double bps = (44100.0 / N) * 2.0;
             csv << N << "," << bps << "," << durationSec << "," << rawBer << "," << psnr << "\n";
 
-            std::cout << "N=" << std::setw(2) << N << " | ¼Óµµ=" << std::fixed << std::setprecision(0) << bps
-                << " bps | RLEÀü¼Û½Ã°£=" << std::setprecision(2) << durationSec
-                << "s | Ã¤³ÎBER=" << std::scientific << rawBer << " | º¹¿øPSNR=" << std::fixed << psnr << " dB\n";
+            std::cout << "N=" << std::setw(2) << N << " | ì†ë„=" << std::fixed << std::setprecision(0) << bps
+                << " bps | RLEì „ì†¡ì‹œê°„=" << std::setprecision(2) << durationSec
+                << "s | ì±„ë„BER=" << std::scientific << rawBer << " | ë³µì›PSNR=" << std::fixed << psnr << " dB\n";
         }
 
-        // ½ÇÆĞ »ç·Ê 1: RLE ¾ĞÃà ºñÆ®¿­ÀÇ runLength ºñÆ® 1°³°¡ ±úÁ³À» ¶§ ¿¡·¯ ÀüÆÄ(Error Propagation)
+        // ì‹¤íŒ¨ ì‚¬ë¡€ 1: RLE ì••ì¶• ë¹„íŠ¸ì—´ì˜ runLength ë¹„íŠ¸ 1ê°œê°€ ê¹¨ì¡Œì„ ë•Œ ì—ëŸ¬ ì „íŒŒ(Error Propagation)
         auto brokenRleBits = rleBits;
-        if (brokenRleBits.size() > 80) brokenRleBits[76] ^= 1; // ¾ÕÂÊ ÆĞÅ¶ÀÇ run ±æÀÌ ºñÆ® ¹İÀü
+        if (brokenRleBits.size() > 80) brokenRleBits[76] ^= 1; // ì•ìª½ íŒ¨í‚·ì˜ run ê¸¸ì´ ë¹„íŠ¸ ë°˜ì „
         RgbImage errPropImg = ImageCodec::decodeQuantizedRle(brokenRleBits);
         BmpHandler::writeBmp(resultDir + "/failure_rle_error_propagation.bmp", errPropImg);
 
-        // ½ÇÆĞ »ç·Ê 2: ÇÁ¸®¾Úºí µ¿±â ¿ÀÂ÷(+3 »ùÇÃ ¹Ğ¸²) ¹ß»ı ½Ã À§»ó È¸Àü ºØ±«
+        // ì‹¤íŒ¨ ì‚¬ë¡€ 2: í”„ë¦¬ì•°ë¸” ë™ê¸° ì˜¤ì°¨(+3 ìƒ˜í”Œ ë°€ë¦¼) ë°œìƒ ì‹œ ìœ„ìƒ íšŒì „ ë¶•ê´´
         QpskModem modem(44100, 2000.0, 22, 0.5);
         auto tx = modem.modulate(rleBits);
         size_t trueStart = modem.detectSyncStart(tx);
@@ -187,9 +187,9 @@ public:
         RgbImage syncErrImg = ImageCodec::decodeQuantizedRle(syncErrBits);
         BmpHandler::writeBmp(resultDir + "/failure_sync_offset_3samples.bmp", syncErrImg);
 
-        std::cout << "\n[½ÇÆĞ »ç·Ê 1] RLE ¾ĞÃà ÆĞÅ¶ 1ºñÆ® ¿À·ù(¿¡·¯ ÀüÆÄ) ½Ã PSNR: "
+        std::cout << "\n[ì‹¤íŒ¨ ì‚¬ë¡€ 1] RLE ì••ì¶• íŒ¨í‚· 1ë¹„íŠ¸ ì˜¤ë¥˜(ì—ëŸ¬ ì „íŒŒ) ì‹œ PSNR: "
             << BmpHandler::calculatePsnr(origImg, errPropImg) << " dB\n";
-        std::cout << "[½ÇÆĞ »ç·Ê 2] ÇÁ¸®¾Úºí µ¿±â +3»ùÇÃ ¿ÀÂ÷(À§»ó È¸Àü) ½Ã PSNR: "
+        std::cout << "[ì‹¤íŒ¨ ì‚¬ë¡€ 2] í”„ë¦¬ì•°ë¸” ë™ê¸° +3ìƒ˜í”Œ ì˜¤ì°¨(ìœ„ìƒ íšŒì „) ì‹œ PSNR: "
             << BmpHandler::calculatePsnr(origImg, syncErrImg) << " dB\n";
     }
 };

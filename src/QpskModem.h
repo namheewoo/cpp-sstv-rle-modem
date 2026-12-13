@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <cmath>
 #include <algorithm>
@@ -17,10 +17,10 @@ public:
     int getSamplesPerSymbol() const { return N_; }
     double getBitEnergy() const { return A_ * A_; } // Es = 2*A^2, Eb = A^2
 
-    // ÇÁ¸®¾Úºí + QPSK º¯Á¶ ÆÄÇü »ı¼º (s[k] = a0*c0[k] + a1*c1[k])
+    // í”„ë¦¬ì•°ë¸” + QPSK ë³€ì¡° íŒŒí˜• ìƒì„± (s[k] = a0*c0[k] + a1*c1[k])
     std::vector<double> modulate(const std::vector<uint8_t>& inputBits) const {
         std::vector<uint8_t> bits = inputBits;
-        if (bits.size() % 2 != 0) bits.push_back(0); // È¦¼ö ºñÆ® ÆĞµù
+        if (bits.size() % 2 != 0) bits.push_back(0); // í™€ìˆ˜ ë¹„íŠ¸ íŒ¨ë”©
 
         std::vector<double> txSignal = preambleWave_;
         txSignal.reserve(preambleWave_.size() + (bits.size() / 2) * N_);
@@ -35,7 +35,7 @@ public:
         return txSignal;
     }
 
-    // ½½¶óÀÌµù ³»Àû(»ó°ü°ª)À¸·Î ÇÁ¸®¾Úºí ³¡ À§Ä¡(µ¥ÀÌÅÍ ½ÃÀÛ ÀÎµ¦½º) °ËÃâ
+    // ìŠ¬ë¼ì´ë”© ë‚´ì (ìƒê´€ê°’)ìœ¼ë¡œ í”„ë¦¬ì•°ë¸” ë ìœ„ì¹˜(ë°ì´í„° ì‹œì‘ ì¸ë±ìŠ¤) ê²€ì¶œ
     size_t detectSyncStart(const std::vector<double>& rxSignal) const {
         size_t pLen = preambleWave_.size();
         if (rxSignal.size() <= pLen) return 0;
@@ -57,7 +57,7 @@ public:
         return bestOffset + pLen;
     }
 
-    // Á÷±³ ±âÀú ³»Àû(¼öÄ¡ÀûºĞ) º¹Á¶: ad_i = sum(r[k] * c_i[k])
+    // ì§êµ ê¸°ì € ë‚´ì (ìˆ˜ì¹˜ì ë¶„) ë³µì¡°: ad_i = sum(r[k] * c_i[k])
     std::vector<uint8_t> demodulate(const std::vector<double>& rxSignal, size_t dataStartIdx, size_t expectedBits) const {
         size_t paddedBits = (expectedBits % 2 == 0) ? expectedBits : expectedBits + 1;
         size_t numSymbols = paddedBits / 2;

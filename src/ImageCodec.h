@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "BmpHandler.h"
 #include <vector>
 #include <cstdint>
@@ -6,7 +6,7 @@
 
 class ImageCodec {
 public:
-    // ¸ğµå 1: ºñ¾ĞÃà ¿øº» ºñÆ®¿­ (width 16bit + height 16bit + 24bit BGR ÇÈ¼¿)
+    // ëª¨ë“œ 1: ë¹„ì••ì¶• ì›ë³¸ ë¹„íŠ¸ì—´ (width 16bit + height 16bit + 24bit BGR í”½ì…€)
     static std::vector<uint8_t> encodeRaw(const RgbImage& img) {
         std::vector<uint8_t> bits;
         appendBits(bits, static_cast<uint32_t>(img.width), 16);
@@ -36,9 +36,9 @@ public:
         return img;
     }
 
-    // ¸ğµå 2: 6ºñÆ® »ö»ó ¾çÀÚÈ­(RGB °¢ 2ºñÆ®) + Çà(Row) ´ÜÀ§ RLE ¾ĞÃà
-    // Çì´õ: width(16bit) + height(16bit) + payloadBits(32bit)
-    // ÆäÀÌ·Îµå ÆĞÅ¶(12bit): runLength(6bit, 1~63) + quantizedColor6bit(6bit)
+    // ëª¨ë“œ 2: 6ë¹„íŠ¸ ìƒ‰ìƒ ì–‘ìí™”(RGB ê° 2ë¹„íŠ¸) + í–‰(Row) ë‹¨ìœ„ RLE ì••ì¶•
+    // í—¤ë”: width(16bit) + height(16bit) + payloadBits(32bit)
+    // í˜ì´ë¡œë“œ íŒ¨í‚·(12bit): runLength(6bit, 1~63) + quantizedColor6bit(6bit)
     static std::vector<uint8_t> encodeQuantizedRle(const RgbImage& img) {
         std::vector<uint8_t> payload;
         for (int y = 0; y < img.height; ++y) {
@@ -83,7 +83,7 @@ public:
             uint8_t color6 = static_cast<uint8_t>(readBits(bits, cursor + 6, 6));
             cursor += 12;
 
-            if (run == 0) run = 1; // ÀâÀ½À¸·Î 0ÀÌ µÇ¾úÀ» ¶§ ¹«ÇÑ·çÇÁ ¹æÁö
+            if (run == 0) run = 1; // ì¡ìŒìœ¼ë¡œ 0ì´ ë˜ì—ˆì„ ë•Œ ë¬´í•œë£¨í”„ ë°©ì§€
             uint8_t b, g, r;
             dequantizePixel6Bit(color6, b, g, r);
 
@@ -96,7 +96,7 @@ public:
         return img;
     }
 
-    // ¼±ÅÃ ±â´É S1: 3Áß ¹İº¹ ºÎÈ£(Repetition Code) ÀÎÄÚµù/µğÄÚµù
+    // ì„ íƒ ê¸°ëŠ¥ S1: 3ì¤‘ ë°˜ë³µ ë¶€í˜¸(Repetition Code) ì¸ì½”ë”©/ë””ì½”ë”©
     static std::vector<uint8_t> applyRepetitionEncode(const std::vector<uint8_t>& bits) {
         std::vector<uint8_t> out;
         out.reserve(bits.size() * 3);
@@ -126,7 +126,7 @@ private:
     }
 
     static void dequantizePixel6Bit(uint8_t color6, uint8_t& b, uint8_t& g, uint8_t& r) {
-        // 2ºñÆ® °ª(0,1,2,3)À» 0~255 ´ëÇ¥°ª(0, 85, 170, 255)À¸·Î º¹¿ø
+        // 2ë¹„íŠ¸ ê°’(0,1,2,3)ì„ 0~255 ëŒ€í‘œê°’(0, 85, 170, 255)ìœ¼ë¡œ ë³µì›
         uint8_t r2 = (color6 >> 4) & 0x03;
         uint8_t g2 = (color6 >> 2) & 0x03;
         uint8_t b2 = color6 & 0x03;

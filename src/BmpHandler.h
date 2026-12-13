@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include <vector>
 #include <string>
 #include <fstream>
@@ -33,7 +33,7 @@ struct BmpInfoHeader {
 struct RgbImage {
     int width = 0;
     int height = 0;
-    std::vector<uint8_t> bgrData; // ÇÈ¼¿´ç B, G, R 3¹ÙÀÌÆ®
+    std::vector<uint8_t> bgrData; // í”½ì…€ë‹¹ B, G, R 3ë°”ì´íŠ¸
 };
 
 class BmpHandler {
@@ -92,7 +92,7 @@ public:
         return true;
     }
 
-    // ¿øº»°ú º¹¿ø ÀÌ¹ÌÁö °£ÀÇ PSNR(dB) °è»ê
+    // ì›ë³¸ê³¼ ë³µì› ì´ë¯¸ì§€ ê°„ì˜ PSNR(dB) ê³„ì‚°
     static double calculatePsnr(const RgbImage& orig, const RgbImage& recon) {
         if (orig.bgrData.size() != recon.bgrData.size() || orig.bgrData.empty()) return 0.0;
         double mse = 0.0;
@@ -105,10 +105,10 @@ public:
         return 10.0 * std::log10((255.0 * 255.0) / mse);
     }
 
-    // ½ÇÇè¿ë 32x32 Å×½ºÆ® BMP 5Á¾ ÀÚµ¿ »ı¼º
+    // ì‹¤í—˜ìš© 32x32 í…ŒìŠ¤íŠ¸ BMP 5ì¢… ìë™ ìƒì„±
     static void generateSampleDataset(const std::string& dir) {
         const int W = 32, H = 32;
-        // 1. ÄÃ·¯ Ã¼Å©¹«´Ì (RLE ¾ĞÃà È¿À² ³ôÀ½)
+        // 1. ì»¬ëŸ¬ ì²´í¬ë¬´ëŠ¬ (RLE ì••ì¶• íš¨ìœ¨ ë†’ìŒ)
         RgbImage img1{ W, H, std::vector<uint8_t>(W * H * 3) };
         for (int y = 0; y < H; ++y) {
             for (int x = 0; x < W; ++x) {
@@ -121,7 +121,7 @@ public:
         }
         writeBmp(dir + "/sample1_checker.bmp", img1);
 
-        // 2. RGB ±×¶óµ¥ÀÌ¼Ç (¿¬¼Ó ÇÈ¼¿ÀÌ Àû¾î RLE ¾ĞÃà·üÀÌ ³·Àº ´ëÁ¶±º)
+        // 2. RGB ê·¸ë¼ë°ì´ì…˜ (ì—°ì† í”½ì…€ì´ ì ì–´ RLE ì••ì¶•ë¥ ì´ ë‚®ì€ ëŒ€ì¡°êµ°)
         RgbImage img2{ W, H, std::vector<uint8_t>(W * H * 3) };
         for (int y = 0; y < H; ++y) {
             for (int x = 0; x < W; ++x) {
@@ -133,7 +133,7 @@ public:
         }
         writeBmp(dir + "/sample2_gradient.bmp", img2);
 
-        // 3. ½ÊÀÚ Å¸°Ù ¸¶Ä¿
+        // 3. ì‹­ì íƒ€ê²Ÿ ë§ˆì»¤
         RgbImage img3{ W, H, std::vector<uint8_t>(W * H * 3, 255) };
         for (int y = 0; y < H; ++y) {
             for (int x = 0; x < W; ++x) {
@@ -149,7 +149,7 @@ public:
         }
         writeBmp(dir + "/sample3_crosshair.bmp", img3);
 
-        // 4. ¼öÆò ÄÃ·¯ ¹Ù (Çà ´ÜÀ§ RLE ÃÖÀû ÆĞÅÏ)
+        // 4. ìˆ˜í‰ ì»¬ëŸ¬ ë°” (í–‰ ë‹¨ìœ„ RLE ìµœì  íŒ¨í„´)
         RgbImage img4{ W, H, std::vector<uint8_t>(W * H * 3) };
         for (int y = 0; y < H; ++y) {
             for (int x = 0; x < W; ++x) {
@@ -162,7 +162,7 @@ public:
         }
         writeBmp(dir + "/sample4_colorbars.bmp", img4);
 
-        // 5. 4ºĞÇÒ ÄÃ·¯ ºí·Ï
+        // 5. 4ë¶„í•  ì»¬ëŸ¬ ë¸”ë¡
         RgbImage img5{ W, H, std::vector<uint8_t>(W * H * 3) };
         for (int y = 0; y < H; ++y) {
             for (int x = 0; x < W; ++x) {
